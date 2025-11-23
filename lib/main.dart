@@ -40,14 +40,13 @@ class MyApp extends StatelessWidget {
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
-  // このウィジッドはアプリのホーム画面にあたる
-  // It is stateful, meaning that 
-  // it has a State object (defined below) that contains fields that affect how it looks.
+  // このウィジッドはアプリのホーム画面にステートフルである
+  //（外観に影響を与えるフィールドを含む State オブジェクト（以下で定義）を持つ）
 
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
+  // このクラスは状態を設定している。 
+  // 親クラス（この場合はAppウィジェット）から提供され、
+  // Stateのビルドメソッドで使用される値（この場合はタイトル）を保持する。
+  // Widgetサブクラスのフィールドは常に「final」とマークされる
 
   final String title;
 
@@ -60,11 +59,11 @@ class _MyHomePageState extends State<MyHomePage> {
 
   void _incrementCounter() {
     setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
+      // このsetStateの呼び出しは、
+      // FlutterフレームワークにこのStateに何らかの変更があったことを伝え、
+      // 以下のbuildメソッドを再実行して、表示に更新された値を反映させる。
+      // setState()を呼び出さずに_counterを変更した場合、buildメソッドは再度呼び出されず、
+      // 何も起こらないように見える。
       _counter++;
       // ignore: avoid_print
       print("Helloworld");
@@ -73,39 +72,32 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
+    // このメソッドは、setState が呼び出されるたびに再実行される。
+    //たとえば、上記の _incrementCounter メソッドで実行される。
+    //Flutter フレームワークはビルドメソッドの再実行を高速化するように最適化されているため、
+    //ウィジェットのインスタンスを個別に変更するのではなく、更新が必要なものだけを再構築できる。
     return Scaffold(
       appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
+        // 試してみましょう: ここで色を特定の色 (たとえば Colors.amber など) に変更し、
+        //ホット リロードをトリガーして、他の色はそのままで AppBar の色が変更されることを確認します。
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
+        // ここでは、App.build メソッドによって作成された MyHomePage オブジェクトから値を取得し、
+        // それを使用してアプリバーのタイトルを設定する。
         title: Text(widget.title),
       ),
       body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
+        // Center はレイアウトウィジェットで子要素を 1 つ取り、親要素の中央に配置する。
         child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
+          // Columnもレイアウトウィジェットで、子要素のリストを受け取り、それらを垂直方向に配置する。
+          // デフォルトでは、子要素の水平方向のサイズに合わせてサイズが調整され、親要素と同じ高さになるように調整される。
           //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
+          // Column には列自体のサイズや子要素の配置を制御するための様々なプロパティがある。
+          //ここでは、mainAxisAlignment を使用して子要素を垂直方向に中央揃えしている。
+          //Columnは垂直方向であるため、ここでの主軸は垂直軸（交差軸は水平方向）。
           //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
+          // 試してみましょう: 「デバッグ ペイント」を呼び出す
+          // (IDE で「デバッグ ペイントの切り替え」アクションを選択するか、コンソールで「p」を押す)。
+          // 各ウィジェットのワイヤーフレームを表示
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             const Text('You have pushed the button this many times:'),
